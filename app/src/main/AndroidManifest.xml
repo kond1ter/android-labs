@@ -12,13 +12,26 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Androidlabs" >
         <activity
-            android:name="com.example.android_labs.activities.GreetActivity"
+            android:name="com.example.android_labs.activities.OnboardActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Androidlabs" >
+        </activity>
+
+        <activity
+            android:name="com.example.android_labs.activities.SignInActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Androidlabs" >
+        </activity>
+
+        <activity
+            android:name="com.example.android_labs.activities.SignUpActivity"
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.Androidlabs" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
