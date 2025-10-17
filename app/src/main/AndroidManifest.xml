@@ -15,6 +15,10 @@
             android:name="com.example.android_labs.activities.OnboardActivity"
             android:exported="true"
             android:theme="@style/Theme.Androidlabs" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
 
         <activity
@@ -33,10 +37,6 @@
             android:name="com.example.android_labs.activities.HomeActivity"
             android:exported="true"
             android:theme="@style/Theme.Androidlabs" >
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
         </activity>
     </application>
 
