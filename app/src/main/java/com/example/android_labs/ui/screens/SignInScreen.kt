@@ -41,12 +41,12 @@ fun LogInScreen(
     fun onSubmit() {
         var hasFormErrors = false;
 
-        if (!email.contains("@")) {
+        if (email.isBlank()) {
             hasFormErrors = true;
             emailError = "Неверный формат e-mail"
         }
 
-        if (password.length < 8) {
+        if (password.isBlank()) {
             hasFormErrors = true;
             passwordError = "Неверный пароль"
         }

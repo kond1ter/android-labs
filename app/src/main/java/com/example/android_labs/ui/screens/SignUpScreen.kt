@@ -56,20 +56,20 @@ fun SignUpScreen(
 
         if (lastName.isBlank()) {
             hasFormErrors = true;
-            firstNameError = "Необходимо заполнить фамилию"
+            lastNameError = "Необходимо заполнить фамилию"
         }
 
-        if (!email.contains("@")) {
+        if (email.isBlank()) {
             hasFormErrors = true;
             emailError = "Неверный формат e-mail"
         }
 
-        if (password != passwordAgain) {
+        if (password.isBlank()) {
             hasFormErrors = true;
             passwordError = "Пароли не совпадают"
         }
 
-        if (password.length < 8) {
+        if (passwordAgain.isBlank()) {
             hasFormErrors = true;
             passwordError = "Пароль должен состоять из не менее чем 8 символов"
         }

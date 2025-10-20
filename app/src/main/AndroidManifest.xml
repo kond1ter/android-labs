@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools" >
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
         android:allowBackup="true"
@@ -12,31 +12,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Androidlabs" >
         <activity
-            android:name="com.example.android_labs.activities.OnboardActivity"
+            android:name="com.example.android_labs.activities.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.Androidlabs" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
-        </activity>
-
-        <activity
-            android:name="com.example.android_labs.activities.SignInActivity"
-            android:exported="true"
-            android:theme="@style/Theme.Androidlabs" >
-        </activity>
-
-        <activity
-            android:name="com.example.android_labs.activities.SignUpActivity"
-            android:exported="true"
-            android:theme="@style/Theme.Androidlabs" >
-        </activity>
-
-        <activity
-            android:name="com.example.android_labs.activities.HomeActivity"
-            android:exported="true"
-            android:theme="@style/Theme.Androidlabs" >
         </activity>
     </application>
 

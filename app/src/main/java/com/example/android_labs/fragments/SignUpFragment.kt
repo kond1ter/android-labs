@@ -12,14 +12,9 @@ import com.example.android_labs.activities.MainActivity
 import com.example.android_labs.entities.User
 import com.example.android_labs.ui.screens.SignUpScreen
 
-class SignUpFragment : Fragment() {
-
-    private var userEmail: String? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        userEmail = arguments?.getString("userEmail")
-    }
+class SignUpFragment(
+    private val userEmail: String? = null
+) : Fragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater,

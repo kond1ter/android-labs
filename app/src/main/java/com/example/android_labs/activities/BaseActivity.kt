@@ -2,9 +2,9 @@ package com.example.android_labs.activities
 
 import android.os.Bundle
 import android.util.Log
-import androidx.appcompat.app.AppCompatActivity
+import androidx.fragment.app.FragmentActivity
 
-abstract class BaseActivity : AppCompatActivity() {
+abstract class BaseActivity : FragmentActivity() {
 
     private val tag: String
         get() = this::class.simpleName ?: "Unknown"

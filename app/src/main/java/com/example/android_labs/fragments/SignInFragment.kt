@@ -12,16 +12,10 @@ import com.example.android_labs.activities.MainActivity
 import com.example.android_labs.entities.User
 import com.example.android_labs.ui.screens.LogInScreen
 
-class SignInFragment : Fragment() {
-
-    private var user: User? = null
-    private var userEmail: String? = null
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        user = arguments?.getSerializable("user") as? User
-        userEmail = arguments?.getString("userEmail")
-    }
+class SignInFragment(
+    private val user: User? = null,
+    private val userEmail: String? = null
+) : Fragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater,
