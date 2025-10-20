@@ -18,24 +18,10 @@ class MainActivity : BaseActivity() {
 
     private val containerId = View.generateViewId()
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-
-        setContent {
-            AndroidView(
-                modifier = Modifier.fillMaxSize(),
-                factory = { context ->
-                    FragmentContainerView(context).apply {
-                        id = containerId
-                        if (savedInstanceState == null) {
-                            supportFragmentManager.beginTransaction()
-                                .replace(id, OnboardFragment())
-                                .commit()
-                        }
-                    }
-                }
-            )
-        }
+    fun navigateToOnboard() {
+        supportFragmentManager.beginTransaction()
+            .replace(containerId, OnboardFragment())
+            .commit()
     }
 
     fun navigateToSignUp() {
@@ -57,5 +43,21 @@ class MainActivity : BaseActivity() {
         supportFragmentManager.beginTransaction()
             .replace(containerId, HomeFragment())
             .commit()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+        setContent {
+            AndroidView(
+                modifier = Modifier.fillMaxSize(),
+                factory = { context ->
+                    FragmentContainerView(context).apply {
+                        id = containerId
+                        if (savedInstanceState == null) { navigateToOnboard() }
+                    }
+                }
+            )
+        }
     }
 }
