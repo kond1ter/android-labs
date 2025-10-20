@@ -14,7 +14,6 @@ import com.example.android_labs.ui.screens.LogInScreen
 
 class SignInFragment(
     private val user: User? = null,
-    private val userEmail: String? = null
 ) : Fragment() {
 
     override fun onCreateView(
@@ -24,7 +23,7 @@ class SignInFragment(
     ): View {
         return ComposeView(requireContext()).apply {
             setContent {
-                val email = rememberSaveable { mutableStateOf(user?.email ?: userEmail ?: "") }
+                val email = rememberSaveable { mutableStateOf(user?.email ?: "") }
                 val password = rememberSaveable { mutableStateOf(user?.password ?: "") }
 
                 LogInScreen(
@@ -36,7 +35,7 @@ class SignInFragment(
                         (requireActivity() as MainActivity).navigateToHome()
                     },
                     onSignUp = {
-                        (requireActivity() as MainActivity).navigateToSignUp(email.value)
+                        (requireActivity() as MainActivity).navigateToSignUp()
                     }
                 )
             }

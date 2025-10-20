@@ -38,17 +38,17 @@ class MainActivity : BaseActivity() {
         }
     }
 
-    fun navigateToSignUp(userEmail: String? = null) {
+    fun navigateToSignUp() {
         supportFragmentManager.beginTransaction()
-            .replace(containerId, SignUpFragment(userEmail))
+            .replace(containerId, SignUpFragment())
             .addToBackStack("auth")
             .commit()
     }
 
-    fun navigateToSignIn(user: User? = null, userEmail: String? = null) {
+    fun navigateToSignIn(user: User? = null) {
         supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
         supportFragmentManager.beginTransaction()
-            .replace(containerId, SignInFragment(user, userEmail))
+            .replace(containerId, SignInFragment(user))
             .commit()
     }
 

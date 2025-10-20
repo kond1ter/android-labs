@@ -12,9 +12,7 @@ import com.example.android_labs.activities.MainActivity
 import com.example.android_labs.entities.User
 import com.example.android_labs.ui.screens.SignUpScreen
 
-class SignUpFragment(
-    private val userEmail: String? = null
-) : Fragment() {
+class SignUpFragment() : Fragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -25,7 +23,7 @@ class SignUpFragment(
             setContent {
                 val firstName = rememberSaveable { mutableStateOf("") }
                 val lastName = rememberSaveable { mutableStateOf("") }
-                val email = rememberSaveable { mutableStateOf(userEmail ?: "") }
+                val email = rememberSaveable { mutableStateOf("") }
                 val password = rememberSaveable { mutableStateOf("") }
 
                 SignUpScreen(
@@ -42,7 +40,7 @@ class SignUpFragment(
                         (requireActivity() as MainActivity).navigateToSignIn(user)
                     },
                     onLogIn = {
-                        (requireActivity() as MainActivity).navigateToSignIn(null, email.value)
+                        (requireActivity() as MainActivity).navigateToSignIn(null)
                     }
                 )
             }
