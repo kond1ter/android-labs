@@ -25,7 +25,7 @@ import com.example.android_labs.R
 import com.example.android_labs.ui.theme.AndroidlabsTheme
 
 @Composable
-fun GreetScreen(
+fun OnboardScreen(
     onContinue: () -> Unit
 ) {
     AndroidlabsTheme {
