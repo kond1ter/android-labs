@@ -16,15 +16,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.android_labs.entities.Dog
 
 @Composable
 fun DogInfoCard(
-    dog: Dog
+    dog: Dog,
+    dogImage: Painter,
 ) {
     Column(
         modifier = Modifier
@@ -42,7 +43,7 @@ fun DogInfoCard(
                 .fillMaxWidth()
                 .clip(RoundedCornerShape(8.dp))
                 .height(200.dp),
-            painter = painterResource(dog.image),
+            painter = dogImage,
             contentDescription = null,
             contentScale = ContentScale.Crop
         )

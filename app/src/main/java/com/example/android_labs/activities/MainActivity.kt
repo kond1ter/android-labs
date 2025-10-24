@@ -1,63 +1,32 @@
 package com.example.android_labs.activities
 
 import android.os.Bundle
-import android.view.View
-import androidx.activity.compose.setContent
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.viewinterop.AndroidView
+import android.widget.FrameLayout
 import androidx.fragment.app.FragmentContainerView
-import androidx.fragment.app.FragmentManager
-import com.example.android_labs.entities.User
-import com.example.android_labs.fragments.HomeFragment
-import com.example.android_labs.fragments.OnboardFragment
-import com.example.android_labs.fragments.SignInFragment
-import com.example.android_labs.fragments.SignUpFragment
+import com.example.android_labs.R
+import androidx.navigation.fragment.NavHostFragment
 
 class MainActivity : BaseActivity() {
-
-    private val containerId = View.generateViewId()
-
-    fun navigateToOnboard() {
-        supportFragmentManager.beginTransaction()
-            .replace(containerId, OnboardFragment())
-            .commit()
-    }
-
-    fun navigateToSignUp() {
-        supportFragmentManager.beginTransaction()
-            .replace(containerId, SignUpFragment())
-            .addToBackStack("auth")
-            .commit()
-    }
-
-    fun navigateToSignIn(user: User? = null) {
-        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
-        supportFragmentManager.beginTransaction()
-            .replace(containerId, SignInFragment(user))
-            .commit()
-    }
-
-    fun navigateToHome() {
-        supportFragmentManager.popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE)
-        supportFragmentManager.beginTransaction()
-            .replace(containerId, HomeFragment())
-            .commit()
-    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        setContent {
-            AndroidView(
-                modifier = Modifier.fillMaxSize(),
-                factory = { context ->
-                    FragmentContainerView(context).apply {
-                        id = containerId
-                        if (savedInstanceState == null) { navigateToOnboard() }
-                    }
-                }
-            )
+        setContentView(
+            FragmentContainerView(this).apply {
+                id = R.id.nav_host_fragment
+                layoutParams = FrameLayout.LayoutParams(
+                    FrameLayout.LayoutParams.MATCH_PARENT,
+                    FrameLayout.LayoutParams.MATCH_PARENT
+                )
+            }
+        )
+
+        if (savedInstanceState == null) {
+            val navHost = NavHostFragment.Companion.create(R.navigation.navigation_graph)
+            supportFragmentManager.beginTransaction()
+                .replace(R.id.nav_host_fragment, navHost)
+                .setPrimaryNavigationFragment(navHost)
+                .commit()
         }
     }
 }

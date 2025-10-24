@@ -6,10 +6,17 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.compose.ui.platform.ComposeView
 import androidx.fragment.app.Fragment
-import com.example.android_labs.activities.MainActivity
+import androidx.navigation.fragment.findNavController
 import com.example.android_labs.ui.screens.OnboardScreen
 
 class OnboardFragment : Fragment() {
+
+    private fun onContinue() {
+        findNavController().navigate(
+            OnboardFragmentDirections.actionOnboardFragmentToSignInFragment(null)
+        )
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -18,9 +25,7 @@ class OnboardFragment : Fragment() {
         return ComposeView(requireContext()).apply {
             setContent {
                 OnboardScreen(
-                    onContinue = {
-                        (requireActivity() as MainActivity).navigateToSignIn()
-                    }
+                    onContinue = { onContinue() }
                 )
             }
         }

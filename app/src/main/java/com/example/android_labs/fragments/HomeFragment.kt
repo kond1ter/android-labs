@@ -9,6 +9,7 @@ import androidx.fragment.app.Fragment
 import com.example.android_labs.ui.screens.HomeScreen
 
 class HomeFragment : Fragment() {
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,

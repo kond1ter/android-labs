@@ -2,6 +2,7 @@ package com.example.android_labs.activities
 
 import android.os.Bundle
 import android.util.Log
+import androidx.activity.enableEdgeToEdge
 import androidx.fragment.app.FragmentActivity
 
 abstract class BaseActivity : FragmentActivity() {
@@ -11,6 +12,7 @@ abstract class BaseActivity : FragmentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+         enableEdgeToEdge()
         log("onCreate")
     }
 
