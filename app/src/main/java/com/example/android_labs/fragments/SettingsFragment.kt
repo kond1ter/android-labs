@@ -54,6 +54,10 @@ class SettingsFragment : Fragment() {
         }
     }
 
+    private fun isBackupFileExists(): Boolean {
+        return getExternalBackupFile().exists();
+    }
+
     private fun getBackupFileInfo(): String {
         val file = getExternalBackupFile()
         return if (file.exists()) {
@@ -78,6 +82,7 @@ class SettingsFragment : Fragment() {
                 var darkTheme by remember { mutableStateOf(sharedPrefs.getBoolean("dark_theme", false)) }
                 var fontSize by remember { mutableStateOf(runBlocking { dataStore.data.first()[intPreferencesKey("font_size")] ?: 16 }) }
 
+                var backupFileExists by remember { mutableStateOf(isBackupFileExists()) }
                 var backupInfo by remember { mutableStateOf(getBackupFileInfo()) }
 
                 SettingsScreen(
@@ -85,6 +90,7 @@ class SettingsFragment : Fragment() {
                     darkThemeEnabled = darkTheme,
                     fontSize = fontSize,
                     backupInfo = backupInfo,
+                    backupFileExists = backupFileExists,
                     onNotificationsChange = { enabled ->
                         notifications = enabled
                         sharedPrefs.edit().putBoolean("notifications", enabled).apply()
@@ -100,10 +106,12 @@ class SettingsFragment : Fragment() {
                     onDeleteBackup = {
                         deleteBackup(requireContext())
                         backupInfo = getBackupFileInfo()
+                        backupFileExists = isBackupFileExists()
                     },
                     onRestoreBackup = {
                         restoreBackup(requireContext())
                         backupInfo = getBackupFileInfo()
+                        backupFileExists = isBackupFileExists()
                     }
                 )
             }

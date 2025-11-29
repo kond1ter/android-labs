@@ -28,6 +28,7 @@ fun SettingsScreen(
     darkThemeEnabled: Boolean,
     fontSize: Int,
     backupInfo: String,
+    backupFileExists: Boolean,
     onNotificationsChange: (Boolean) -> Unit,
     onThemeChange: (Boolean) -> Unit,
     onFontSizeChange: (Int) -> Unit,
@@ -89,8 +90,11 @@ fun SettingsScreen(
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Button(onClick = onDeleteBackup) { Text("Удалить") }
-                Button(onClick = onRestoreBackup) { Text("Восстановить") }
+                if (backupFileExists) {
+                    Button(onClick = onDeleteBackup) { Text("Удалить") }
+                } else {
+                    Button(onClick = onRestoreBackup) { Text("Восстановить") }
+                }
             }
         }
     }
