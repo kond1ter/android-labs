@@ -9,14 +9,19 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -29,6 +34,7 @@ import com.example.android_labs.ui.theme.AndroidlabsTheme
 fun HomeScreen(
     dogs: List<Dog>,
     loading: Boolean,
+    loadingMore: Boolean,
     navigateToSettings: () -> Unit,
     onRefresh: () -> Unit,
     onLoadMore: () -> Unit
@@ -56,39 +62,58 @@ fun HomeScreen(
                         text = "DOGLIB",
                     )
 
-                    TextButton(onClick = { navigateToSettings() }) {
-                        Text("Настройки")
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(onClick = onRefresh) {
+                            Icon(
+                                imageVector = Icons.Default.Refresh,
+                                contentDescription = "Обновить"
+                            )
+                        }
+                        IconButton(onClick = navigateToSettings) {
+                            Icon(
+                                imageVector = Icons.Default.Settings,
+                                contentDescription = "Настройки"
+                            )
+                        }
                     }
                 }
             }
 
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(vertical = 8.dp),
-                horizontalArrangement = Arrangement.SpaceEvenly
-            ) {
-                Button(onClick = onRefresh) { Text("Обновить") }
-                Button(onClick = onLoadMore) { Text("Загрузить еще") }
-            }
-
             if (loading && dogs.isEmpty()) {
-                Text(
-                    "Загрузка...",
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.fillMaxWidth().padding(16.dp)
-                )
-            }
-
-            LazyColumn(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally,
-                verticalArrangement = Arrangement.spacedBy(16.dp)
-            ) {
-                items(dogs) { dog ->
-                    DogInfoCard(dog = dog, imageUrl = dog.image)
+                Spacer(modifier = Modifier.height(32.dp))
+                Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator(modifier = Modifier.size(36.dp))
                 }
-                item { Spacer(modifier = Modifier.height(32.dp)) }
+            } else {
+                LazyColumn(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    item { Spacer(modifier = Modifier.height(16.dp)) }
+
+                    items(dogs) { dog ->
+                        DogInfoCard(dog = dog, imageUrl = dog.image)
+                    }
+
+                    item {
+                        Spacer(modifier = Modifier.height(16.dp))
+                        if (loadingMore) {
+                            CircularProgressIndicator(modifier = Modifier.padding(16.dp))
+                        } else if (dogs.isNotEmpty()) {
+                            Button(
+                                onClick = onLoadMore,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(16.dp)
+                            ) {
+                                Text("Загрузить еще")
+                            }
+                        }
+                    }
+
+                    item { Spacer(modifier = Modifier.height(32.dp)) }
+                }
             }
         }
     }

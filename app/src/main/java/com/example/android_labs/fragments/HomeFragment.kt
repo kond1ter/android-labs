@@ -1,21 +1,17 @@
 package com.example.android_labs.fragments
 
-import android.content.Context
 import android.os.Bundle
 import android.os.Environment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Text
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
-import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -29,10 +25,8 @@ class HomeFragment : Fragment() {
 
     private lateinit var repository: DogRepository
     private val backupFileName = "20.txt"
-
     private val pageSize = 20
-    private var currentOffset by mutableStateOf(0)
-    private var loading by mutableStateOf(false)
+    private var currentOffset = 0
 
     private fun onNavigateToSettings() {
         findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToSettingsFragment())
@@ -57,38 +51,33 @@ class HomeFragment : Fragment() {
 
         return ComposeView(requireContext()).apply {
             setContent {
-                var dogs by remember { mutableStateOf<List<Dog>>(emptyList()) }
-
-                LaunchedEffect(Unit) {
-                    repository.dogsFlow.collect { localDogs ->
-                        dogs = localDogs
-                        if (dogs.isNotEmpty()) {
-                            createBackup(dogs)
-                        }
-                        loading = false
-                    }
-                }
+                val dogs by repository.dogsFlow.collectAsState(initial = emptyList())
+                val loading by repository.isLoading.collectAsState()
+                val loadingMore by repository.isLoadingMore.collectAsState()
 
                 HomeScreen(
                     dogs = dogs,
                     loading = loading,
+                    loadingMore = loadingMore,
                     navigateToSettings = { onNavigateToSettings() },
                     onRefresh = {
+                        currentOffset = 0
                         lifecycleScope.launch {
-                            loading = true
-                            currentOffset = 0
                             repository.clearDogs()
                             repository.loadDogsFromApi(limit = pageSize, offset = currentOffset)
                         }
                     },
                     onLoadMore = {
+                        currentOffset += pageSize
                         lifecycleScope.launch {
-                            loading = true
-                            currentOffset += pageSize
-                            repository.loadDogsFromApi(limit = pageSize, offset = currentOffset)
+                            repository.loadDogsFromApi(limit = pageSize, offset = currentOffset, isLoadMore = true)
                         }
                     }
                 )
+
+                LaunchedEffect(dogs) {
+                    if (dogs.isNotEmpty()) createBackup(dogs)
+                }
             }
         }
     }
