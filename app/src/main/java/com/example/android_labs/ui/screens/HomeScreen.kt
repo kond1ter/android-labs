@@ -1,9 +1,9 @@
 package com.example.android_labs.ui.screens
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -23,11 +24,13 @@ import com.example.android_labs.ui.components.DogInfoCard
 import com.example.android_labs.ui.theme.AndroidlabsTheme
 
 @Composable
-fun HomeScreen(dogs: List<Dog>) {
+fun HomeScreen(
+    dogs: List<Dog>,
+    navigateToSettings: () -> Unit
+) {
     AndroidlabsTheme {
         Column(
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.surfaceVariant)
                 .fillMaxSize()
                 .statusBarsPadding()
                 .padding(horizontal = 16.dp)
@@ -37,11 +40,21 @@ fun HomeScreen(dogs: List<Dog>) {
                     .fillMaxWidth()
                     .padding(4.dp, 16.dp)
             ) {
-                Text(
-                    style = MaterialTheme.typography.headlineLarge,
-                    color = MaterialTheme.colorScheme.onBackground,
-                    text = "DOGLIB",
-                )
+                Row(
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        style = MaterialTheme.typography.headlineLarge,
+                        color = MaterialTheme.colorScheme.onBackground,
+                        text = "DOGLIB",
+                    )
+
+                    TextButton(onClick = { navigateToSettings() }) {
+                        Text("Настройки")
+                    }
+                }
             }
 
             LazyColumn(
@@ -49,6 +62,8 @@ fun HomeScreen(dogs: List<Dog>) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
+                item { Spacer(modifier = Modifier.height(16.dp)) }
+
                 items(dogs) { dog ->
                     DogInfoCard(
                         dog = dog,

@@ -1,10 +1,16 @@
 package com.example.android_labs.activities
 
+import android.content.Context
 import android.os.Bundle
 import android.widget.FrameLayout
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.preferencesDataStore
 import androidx.fragment.app.FragmentContainerView
 import com.example.android_labs.R
 import androidx.navigation.fragment.NavHostFragment
+
+val Context.settingsDataStore: DataStore<Preferences> by preferencesDataStore(name = "settings_data_store")
 
 class MainActivity : BaseActivity() {
 

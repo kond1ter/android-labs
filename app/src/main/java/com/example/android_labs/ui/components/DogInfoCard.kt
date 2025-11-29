@@ -29,11 +29,12 @@ fun DogInfoCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
             .shadow(
-                elevation = 4.dp,
-                shape = RoundedCornerShape(16.dp)
+                elevation = 16.dp,
+                shape = RoundedCornerShape(16.dp),
+                clip = false
             )
+            .clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.background)
             .padding(16.dp)
     ) {
