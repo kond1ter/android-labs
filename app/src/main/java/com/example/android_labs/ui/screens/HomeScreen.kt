@@ -17,67 +17,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
-import com.example.android_labs.R
 import com.example.android_labs.entities.Dog
 import com.example.android_labs.ui.components.DogInfoCard
 import com.example.android_labs.ui.theme.AndroidlabsTheme
 
-val dogsList = listOf(
-    Dog(
-        breed = "Бульдог",
-        temperament = "Дружелюбный, любит поиграть",
-        lifeSpan = "10 - 12 лет",
-        origin = "Германия",
-        image = R.drawable.buldog
-    ),
-    Dog(
-        breed = "Бульдог",
-        temperament = "Дружелюбный, любит поиграть",
-        lifeSpan = "10 - 12 лет",
-        origin = "Германия",
-        image = R.drawable.buldog
-    ),
-    Dog(
-        breed = "Бульдог",
-        temperament = "Дружелюбный, любит поиграть",
-        lifeSpan = "10 - 12 лет",
-        origin = "Германия",
-        image = R.drawable.buldog
-    ),
-    Dog(
-        breed = "Бульдог",
-        temperament = "Дружелюбный, любит поиграть",
-        lifeSpan = "10 - 12 лет",
-        origin = "Германия",
-        image = R.drawable.buldog
-    ),
-    Dog(
-        breed = "Бульдог",
-        temperament = "Дружелюбный, любит поиграть",
-        lifeSpan = "10 - 12 лет",
-        origin = "Германия",
-        image = R.drawable.buldog
-    ),
-    Dog(
-        breed = "Бульдог",
-        temperament = "Дружелюбный, любит поиграть",
-        lifeSpan = "10 - 12 лет",
-        origin = "Германия",
-        image = R.drawable.buldog
-    ),
-    Dog(
-        breed = "Бульдог",
-        temperament = "Дружелюбный, любит поиграть",
-        lifeSpan = "10 - 12 лет",
-        origin = "Германия",
-        image = R.drawable.buldog
-    ),
-)
-
 @Composable
-fun HomeScreen() {
+fun HomeScreen(dogs: List<Dog>) {
     AndroidlabsTheme {
         Column(
             modifier = Modifier
@@ -103,16 +49,14 @@ fun HomeScreen() {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                items(dogsList) { dog ->
+                items(dogs) { dog ->
                     DogInfoCard(
                         dog = dog,
-                        dogImage = painterResource(dog.image)
+                        imageUrl = dog.image
                     )
                 }
 
-                item {
-                    Spacer(modifier = Modifier.height(32.dp))
-                }
+                item { Spacer(modifier = Modifier.height(32.dp)) }
             }
         }
     }

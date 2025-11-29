@@ -5,5 +5,5 @@ data class Dog(
     val temperament: String,
     val lifeSpan: String,
     val origin: String,
-    val image: Int
+    val image: String
 )
