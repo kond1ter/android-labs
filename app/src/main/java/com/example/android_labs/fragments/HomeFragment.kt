@@ -17,22 +17,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.Fragment
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import com.example.android_labs.entities.Dog
 import com.example.android_labs.repositories.DogRepository
 import com.example.android_labs.ui.screens.HomeScreen
+import kotlinx.coroutines.launch
 import java.io.File
 
 class HomeFragment : Fragment() {
 
-    val repository = DogRepository()
-
+    private lateinit var repository: DogRepository
     private val backupFileName = "20.txt"
 
+    private val pageSize = 20
+    private var currentOffset by mutableStateOf(0)
+    private var loading by mutableStateOf(false)
+
     private fun onNavigateToSettings() {
-        findNavController().navigate(
-            HomeFragmentDirections.actionHomeFragmentToSettingsFragment()
-        )
+        findNavController().navigate(HomeFragmentDirections.actionHomeFragmentToSettingsFragment())
     }
 
     private fun createBackup(dogs: List<Dog>) {
@@ -50,21 +53,42 @@ class HomeFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
+        repository = DogRepository(requireContext())
+
         return ComposeView(requireContext()).apply {
             setContent {
                 var dogs by remember { mutableStateOf<List<Dog>>(emptyList()) }
-                var loading by remember { mutableStateOf(true) }
 
                 LaunchedEffect(Unit) {
-                    loading = true
-                    dogs = repository.loadDogs()
-                    loading = false
-                    createBackup(dogs)
+                    repository.dogsFlow.collect { localDogs ->
+                        dogs = localDogs
+                        if (dogs.isNotEmpty()) {
+                            createBackup(dogs)
+                        }
+                        loading = false
+                    }
                 }
 
-                if (!loading) {
-                    HomeScreen(dogs, navigateToSettings = { onNavigateToSettings() })
-                }
+                HomeScreen(
+                    dogs = dogs,
+                    loading = loading,
+                    navigateToSettings = { onNavigateToSettings() },
+                    onRefresh = {
+                        lifecycleScope.launch {
+                            loading = true
+                            currentOffset = 0
+                            repository.clearDogs()
+                            repository.loadDogsFromApi(limit = pageSize, offset = currentOffset)
+                        }
+                    },
+                    onLoadMore = {
+                        lifecycleScope.launch {
+                            loading = true
+                            currentOffset += pageSize
+                            repository.loadDogsFromApi(limit = pageSize, offset = currentOffset)
+                        }
+                    }
+                )
             }
         }
     }

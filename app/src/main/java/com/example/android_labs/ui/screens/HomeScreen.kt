@@ -12,6 +12,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -26,7 +28,10 @@ import com.example.android_labs.ui.theme.AndroidlabsTheme
 @Composable
 fun HomeScreen(
     dogs: List<Dog>,
-    navigateToSettings: () -> Unit
+    loading: Boolean,
+    navigateToSettings: () -> Unit,
+    onRefresh: () -> Unit,
+    onLoadMore: () -> Unit
 ) {
     AndroidlabsTheme {
         Column(
@@ -57,20 +62,32 @@ fun HomeScreen(
                 }
             }
 
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(vertical = 8.dp),
+                horizontalArrangement = Arrangement.SpaceEvenly
+            ) {
+                Button(onClick = onRefresh) { Text("Обновить") }
+                Button(onClick = onLoadMore) { Text("Загрузить еще") }
+            }
+
+            if (loading && dogs.isEmpty()) {
+                Text(
+                    "Загрузка...",
+                    style = MaterialTheme.typography.bodyLarge,
+                    modifier = Modifier.fillMaxWidth().padding(16.dp)
+                )
+            }
+
             LazyColumn(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(16.dp)
             ) {
-                item { Spacer(modifier = Modifier.height(16.dp)) }
-
                 items(dogs) { dog ->
-                    DogInfoCard(
-                        dog = dog,
-                        imageUrl = dog.image
-                    )
+                    DogInfoCard(dog = dog, imageUrl = dog.image)
                 }
-
                 item { Spacer(modifier = Modifier.height(32.dp)) }
             }
         }
